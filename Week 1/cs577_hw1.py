@@ -1,16 +1,26 @@
 # CS 577 Data Science with Python
 # HW1
-# Jack
+# Jon Whisler
 
 
 # 1. List and dictionary comprehension
 
 # 1a.
+numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+nums_squared = [e**2 for e in numbers]
+print(nums_squared)
 
-# 1b.
+# 1b. Title casing capitalizes the first letter of each word and lowercases the rest.
+fruits = ['green apple', 'banana', 'cherry', 'date']
+fruits_titled = [e.title() for e in fruits]
+print(fruits_titled)
 
 # 1c.
-
+# ord('a') is 97, so subtracting 96 maps 'a' -> 1, 'b' -> 2, 'c' -> 3.
+nested_dictionary = {outer_key: {inner_key: outer_key * (ord(inner_key) - 96)
+                                 for inner_key in 'abc'}
+                     for outer_key in range(1, 4)}
+print(nested_dictionary)
 
 # 2. Anonymous functions and applications
 
