@@ -25,6 +25,12 @@ print(nested_dictionary)
 # 2. Anonymous functions and applications
 
 # 2a.
+# int(e, 2) reads the string e as a base-2 (binary) number.
+def binary_to_decimal(binaries):
+    return list(map(lambda e: int(e, 2), binaries))
+
+binaries = ['1010', '1111', '0001', '100000']
+print(binary_to_decimal(binaries))
 
 # 2b.
 
