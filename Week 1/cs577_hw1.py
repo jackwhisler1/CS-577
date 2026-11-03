@@ -38,6 +38,9 @@ palindromes = list(filter(lambda e: e == e[::-1], words))
 print(palindromes)
 
 # 2c.
+numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+even_squares = list(map(lambda e: e**2, filter(lambda n: n % 2 == 0, numbers)))
+print(even_squares)
 
 # 2d.
 
