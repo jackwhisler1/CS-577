@@ -33,6 +33,9 @@ binaries = ['1010', '1111', '0001', '100000']
 print(binary_to_decimal(binaries))
 
 # 2b.
+words = ['level', 'world', 'deified', 'python', 'radar']
+palindromes = list(filter(lambda e: e == e[::-1], words))
+print(palindromes)
 
 # 2c.
 
