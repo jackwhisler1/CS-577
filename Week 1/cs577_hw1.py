@@ -81,6 +81,15 @@ print(speech_list)
 print(len(speech_list))
 
 # 3d. speech_to_list_better() using append() to skip '--', stored in speech_list_better
+def speech_to_list_better(contents):
+    words = []
+    for e in contents:
+        if e != '--':
+            words.append(e)
+    return words
+
+speech_list_better = speech_to_list_better(speech_list)
+print(len(speech_list_better))
 
 # 3e. unique_words() ignoring capitalization and surrounding punctuation, stored in speech_list_unique
 
