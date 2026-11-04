@@ -43,6 +43,21 @@ even_squares = list(map(lambda e: e**2, filter(lambda n: n % 2 == 0, numbers)))
 print(even_squares)
 
 # 2d.
+# A prime is greater than 1 and divisible only by 1 and itself.
+# Checking factors up to sqrt(num) is enough: any larger factor pairs with a smaller one already checked.
+def is_prime(num):
+    if num < 2:
+        return False
+    factor = 2
+    while factor <= num ** 0.5:
+        if num % factor == 0:
+            return False
+        factor += 1
+    return True
+
+candidates = range(1, 30)
+primes = list(filter(is_prime, candidates))
+print(primes)
 
 
 # 3. File I/O, functions and built-in functions
