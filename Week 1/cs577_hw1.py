@@ -78,6 +78,7 @@ speech_list = speech_to_list(speech_str)
 print(speech_list)
 
 # 3c. Length of speech_list
+print(len(speech_list))
 
 # 3d. speech_to_list_better() using append() to skip '--', stored in speech_list_better
 
