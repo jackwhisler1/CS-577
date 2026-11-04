@@ -119,8 +119,33 @@ class Vector:
         self.dimension = dimension
         self.coordinates = coordinates
 
-# 4b. distance() and vector_sum() methods
+    # 4b. distance() and vector_sum() methods
+    def distance(self, y):
+        self._require_same_dimension(y)
+        return sum((a - b) ** 2 for a, b in zip(self.coordinates, y.coordinates)) ** 0.5
 
-# 4c. __str__() method that prints the coordinates
+    def vector_sum(self, y):
+        self._require_same_dimension(y)
+        return Vector(self.dimension, [a + b for a, b in zip(self.coordinates, y.coordinates)])
+
+    def _require_same_dimension(self, y):
+        if self.dimension != y.dimension:
+            raise ValueError(f"Dimension mismatch: {self.dimension} vs {y.dimension}")
+
+    # 4c. __str__() method that prints the coordinates
+    # __str__ returns the string used when the object is passed to print() or str().
+    def __str__(self):
+        return str(self.coordinates)
+
 
 # 4d. Distance of x from the origin, length of z = x + y, and z's coordinates
+x = Vector(5, [1.0, -1.0, 3.0, 5.0, -2.2])
+y = Vector(5, [0.0, 0.0, 0.0, 0.0, 0.0])   # the origin in 5 dimensions
+print(x.distance(y))
+
+# The length of z is its distance from the origin.
+z = x.vector_sum(y)
+print(z.distance(y))
+
+# print() calls __str__, so z's coordinates print without accessing its attributes.
+print(z)
