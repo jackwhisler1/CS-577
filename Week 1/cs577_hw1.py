@@ -109,6 +109,15 @@ print(len(speech_list_unique))
 # 4. Object Oriented Programming
 
 # 4a. Vector class with dimension and coordinates (defaults 2 and [0.0, 0.0])
+class Vector:
+    def __init__(self, dimension=2, coordinates=None):
+        # A None default avoids every Vector() sharing one mutable [0.0, 0.0] list.
+        if coordinates is None:
+            coordinates = [0.0, 0.0]
+        if len(coordinates) != dimension:
+            raise ValueError(f"Expected {dimension} coordinates, got {len(coordinates)}")
+        self.dimension = dimension
+        self.coordinates = coordinates
 
 # 4b. distance() and vector_sum() methods
 
