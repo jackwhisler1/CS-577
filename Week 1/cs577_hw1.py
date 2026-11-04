@@ -2,6 +2,8 @@
 # HW1
 # Jon Whisler
 
+import string
+
 
 # 1. List and dictionary comprehension
 
@@ -92,7 +94,17 @@ speech_list_better = speech_to_list_better(speech_list)
 print(len(speech_list_better))
 
 # 3e. unique_words() ignoring capitalization and surrounding punctuation, stored in speech_list_unique
+def unique_words(contents):
+    words = []
+    for e in contents:
+        # Lowercase, then remove punctuation from both ends only (inner hyphens stay).
+        word = e.lower().strip(string.punctuation)
+        if word not in words:
+            words.append(word)
+    return words
 
+speech_list_unique = unique_words(speech_list_better)
+print(len(speech_list_unique))
 
 # 4. Object Oriented Programming
 
