@@ -5,17 +5,18 @@
 
 # 1. List and dictionary comprehension
 
-# 1a.
+# 1a. Squares of all elements of numbers using a list comprehension
 numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 nums_squared = [e**2 for e in numbers]
 print(nums_squared)
 
-# 1b. Title casing capitalizes the first letter of each word and lowercases the rest.
+# 1b. Title case each element of fruits using a list comprehension
+# Title casing capitalizes the first letter of each word and lowercases the rest.
 fruits = ['green apple', 'banana', 'cherry', 'date']
 fruits_titled = [e.title() for e in fruits]
 print(fruits_titled)
 
-# 1c.
+# 1c. nested_dictionary of outer key x inner letter value using a dictionary comprehension
 # ord('a') is 97, so subtracting 96 maps 'a' -> 1, 'b' -> 2, 'c' -> 3.
 nested_dictionary = {outer_key: {inner_key: outer_key * (ord(inner_key) - 96)
                                  for inner_key in 'abc'}
@@ -24,7 +25,7 @@ print(nested_dictionary)
 
 # 2. Anonymous functions and applications
 
-# 2a.
+# 2a. Convert binary strings to decimal values using map()
 # int(e, 2) reads the string e as a base-2 (binary) number.
 def binary_to_decimal(binaries):
     return list(map(lambda e: int(e, 2), binaries))
@@ -32,17 +33,17 @@ def binary_to_decimal(binaries):
 binaries = ['1010', '1111', '0001', '100000']
 print(binary_to_decimal(binaries))
 
-# 2b.
+# 2b. Keep only palindromes using filter()
 words = ['level', 'world', 'deified', 'python', 'radar']
 palindromes = list(filter(lambda e: e == e[::-1], words))
 print(palindromes)
 
-# 2c.
+# 2c. Squares of even numbers in one line using map() and filter()
 numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 even_squares = list(map(lambda e: e**2, filter(lambda n: n % 2 == 0, numbers)))
 print(even_squares)
 
-# 2d.
+# 2d. Keep only prime numbers using filter()
 # A prime is greater than 1 and divisible only by 1 and itself.
 # Checking factors up to sqrt(num) is enough: any larger factor pairs with a smaller one already checked.
 def is_prime(num):
@@ -62,23 +63,23 @@ print(primes)
 
 # 3. File I/O, functions and built-in functions
 
-# 3a.
+# 3a. Open gettysburg.txt for reading
 
-# 3b.
+# 3b. speech_to_list() using split() and extend(), stored in speech_list
 
-# 3c.
+# 3c. Length of speech_list
 
-# 3d.
+# 3d. speech_to_list_better() using append() to skip '--', stored in speech_list_better
 
-# 3e.
+# 3e. unique_words() ignoring capitalization and surrounding punctuation, stored in speech_list_unique
 
 
 # 4. Object Oriented Programming
 
-# 4a.
+# 4a. Vector class with dimension and coordinates (defaults 2 and [0.0, 0.0])
 
-# 4b.
+# 4b. distance() and vector_sum() methods
 
-# 4c.
+# 4c. __str__() method that prints the coordinates
 
-# 4d.
+# 4d. Distance of x from the origin, length of z = x + y, and z's coordinates
