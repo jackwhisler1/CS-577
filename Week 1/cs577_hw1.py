@@ -64,8 +64,18 @@ print(primes)
 # 3. File I/O, functions and built-in functions
 
 # 3a. Open gettysburg.txt for reading
+with open('gettysburg.txt') as f:
+    speech_str = f.read()
 
 # 3b. speech_to_list() using split() and extend(), stored in speech_list
+# split() with no argument splits on any whitespace, so double spaces don't create empty strings.
+def speech_to_list(contents):
+    speech_words = []
+    speech_words.extend(contents.split())
+    return speech_words
+
+speech_list = speech_to_list(speech_str)
+print(speech_list)
 
 # 3c. Length of speech_list
 
