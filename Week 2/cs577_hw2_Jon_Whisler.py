@@ -12,7 +12,7 @@ from tqdm import tqdm
 
 # 1a. Integers 0-24 reshaped into a (5, 5) matrix
 print("========== 1a ==========")
-# "0 to 25" has to stop at 24: 25 values fill a 5x5 matrix, and arange excludes the stop value
+# note - "0 to 25" has to stop at 24: 25 values fill a 5x5 matrix, and arange excludes the stop value
 np_array1 = np.arange(25).reshape(5, 5)
 print(np_array1)
 
@@ -54,7 +54,7 @@ print(np.allclose(V_inv @ V, np.eye(5)))
 def loop_matmul(A, B):
     n = len(A)
     C = [[0.0] * n for _ in range(n)]
-    for i in tqdm(range(n), leave=False):
+    for i in tqdm(range(n), leave=False, position=1):
         for j in range(n):
             total = 0.0
             for k in range(n):
@@ -81,7 +81,7 @@ for trial in tqdm(range(trials), desc="Trials"):
 
     # Check once that the loop result matches NumPy
     if trial == 0:
-        print("Loop result matches np.dot():", np.allclose(C_loop, C_numpy))
+        tqdm.write(f"Loop result matches np.dot(): {np.allclose(C_loop, C_numpy)}")
 
 # 2c. Average loop time
 print("\n========== 2c ==========")
