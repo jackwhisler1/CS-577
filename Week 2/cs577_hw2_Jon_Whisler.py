@@ -22,7 +22,7 @@ np_array2 = np.linspace(5.0, 10.0, 25)
 print(np_array2)
 
 
-# matrix_round() returns a same-shape copy with every entry rounded to precision decimals.
+# matrix_round() returns a copy with every entry rounded to precision decimals.
 def matrix_round(arr, precision):
     return np.round(arr, precision)
 
@@ -38,7 +38,7 @@ V = np.array([[1, 1, 1, 1, 1],
               [1, 5, 25, 125, 625]])
 V_inv = np.linalg.inv(V)
 
-# Floating-point error leaves tiny negatives that round to -0.0; adding 0.0 turns them into 0.0.
+# Floating point error leaves small negatives that round to -0.0; adding 0.0 turns them into 0.0.
 print(matrix_round(V_inv, 3) + 0.0)
 print(matrix_round(V_inv @ V, 3) + 0.0)
 print(matrix_round(V @ V_inv, 3) + 0.0)
