@@ -2,7 +2,10 @@
 # HW2
 # Jon Whisler
 
+import time
+
 import numpy as np
+from tqdm import tqdm
 
 
 # 1. NumPy practice
@@ -43,15 +46,50 @@ print(np.allclose(V_inv @ V, np.eye(5)))
 
 # 2. Speeding up matrix multiplication using NumPy
 
-# 2a. Multiply two 700 x 700 matrices with nested for loops, with a tqdm progress bar
+# 2a. Multiply two n x n matrices with nested for loops; tqdm shows progress row by row
+# Each entry C[i][j] is the dot product of row i of A and column j of B.
+def loop_matmul(A, B):
+    n = len(A)
+    C = [[0.0] * n for _ in range(n)]
+    for i in tqdm(range(n), leave=False):
+        for j in range(n):
+            total = 0.0
+            for k in range(n):
+                total += A[i][k] * B[k][j]
+            C[i][j] = total
+    return C
 
-# 2b. Time one multiplication with time.time()
 
-# 2c. Average loop time over 30 random pairs of matrices
+# 2b-2d. Time both methods on the same 30 random pairs with time.time()
+# The loop version gets plain lists, which index faster than NumPy arrays one element at a time.
+n, trials = 700, 30
+loop_times, numpy_times = [], []
+for trial in tqdm(range(trials), desc="Trials"):
+    A, B = np.random.rand(n, n), np.random.rand(n, n)
 
-# 2d. Same procedure using np.dot()
+    start = time.time()
+    C_loop = loop_matmul(A.tolist(), B.tolist())
+    loop_times.append(time.time() - start)
+
+    start = time.time()
+    C_numpy = np.dot(A, B)
+    numpy_times.append(time.time() - start)
+
+    # Check once that the loop result matches NumPy
+    if trial == 0:
+        print("Loop result matches np.dot():", np.allclose(C_loop, C_numpy))
+
+# 2c. Average loop time
+loop_avg = np.mean(loop_times)
+print(f"Average time with nested loops: {loop_avg:.3f} s")
+
+# 2d. Average NumPy time
+numpy_avg = np.mean(numpy_times)
+print(f"Average time with np.dot(): {numpy_avg:.6f} s")
 
 # 2e. Speedup from NumPy
+# np.dot() runs compiled, optimized BLAS code instead of interpreting each multiply-add in Python.
+print(f"Speedup with NumPy: {loop_avg / numpy_avg:,.0f}x")
 
 
 # 3. MatplotLib
