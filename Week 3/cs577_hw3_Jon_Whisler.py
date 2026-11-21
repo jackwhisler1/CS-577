@@ -6,6 +6,10 @@
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
+from sklearn.datasets import fetch_california_housing
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, root_mean_squared_error
+from sklearn.model_selection import train_test_split
 
 
 # 1. Pandas practice
@@ -66,7 +70,8 @@ print(df["arrival_date_day_of_month"].between(1, 15).sum())
 apps = pd.read_csv("seaborn_questions/application_record.csv")
 
 # 2.1 Days employed vs age for people who are employed
-# alpha sets marker opacity, so dense regions show up darker; linewidth is the marker edge width, 0 removes the outline
+# alpha sets marker opacity, so dense regions show up darker
+# linewidth is the marker edge width, 0 removes the outline
 employed = apps[apps["DAYS_EMPLOYED"] < 0]
 plt.figure(figsize=(12, 8))
 sns.scatterplot(x=-employed["DAYS_BIRTH"], y=-employed["DAYS_EMPLOYED"], alpha=0.01, linewidth=0)
@@ -89,7 +94,73 @@ plt.title("Income Totals per Family Status for Bottom Half of Earners")
 plt.legend(title="FLAG_OWN_REALTY", bbox_to_anchor=(1.05, 1), loc="upper left")
 plt.show()
 
-# 2.4 Correlation heatmap; FLAG_MOBIL is constant so its correlations are NaN; cmap='viridis' gives this colormap
+# 2.4 Correlation heatmap; FLAG_MOBIL is constant so its correlations are NaN
+# cmap='viridis' gives this colormap
 plt.figure(figsize=(8, 8))
 sns.heatmap(apps.drop(columns="FLAG_MOBIL").corr(numeric_only=True), cmap="viridis")
+plt.show()
+
+
+# 3. Scikit-Learn: California housing
+
+# 3.1 Load the data as a DataFrame; .frame holds the features and the MedHouseVal label together
+housing = fetch_california_housing(as_frame=True).frame
+
+# 3.2 Initial exploration
+print("\n========== 3.2.1 ==========")
+print(housing.head(3))
+
+print("\n========== 3.2.2 ==========")
+print(housing.columns)
+
+print("\n========== 3.2.3 ==========")
+housing.info()
+
+print("\n========== 3.2.4 ==========")
+print(housing[["Latitude", "Longitude"]].nunique())
+
+# 3.2.5 Append ocean_proximity as a new column (axis=1) and map it to integers
+print("\n========== 3.2.5 ==========")
+prox = pd.read_csv("scikit_learn_california_housing_questions/Ocean_Proximity.csv", index_col=0)
+housing = pd.concat([housing, prox], axis=1)
+keys = housing["ocean_proximity"].unique()
+values = range(len(keys))
+proximity_map = {keys[i]: values[i] for i in range(len(keys))}
+housing["proximity_numerical"] = housing["ocean_proximity"].map(proximity_map)
+print(housing.head())
+
+# 3.2.6 Mean house value by ocean proximity
+# Inland is far lower, coastal categories are close, island is highest but only 5 rows
+plt.figure(figsize=(8, 5))
+sns.barplot(data=housing, x="ocean_proximity", y="MedHouseVal")
+plt.show()
+
+# 3.2.7 House value rises with income; the flat line at 5 is the $500k cap in the data
+sns.jointplot(data=housing, x="MedInc", y="MedHouseVal", kind="hex", color="orange", height=7.5)
+plt.show()
+
+# 3.2.8 Numeric columns only
+print("\n========== 3.2.8 ==========")
+numeric_df = housing.select_dtypes(include="number")
+numeric_df.info()
+
+# 3.3 Linear regression
+print("\n========== 3.3 ==========")
+X = numeric_df.drop(columns="MedHouseVal")
+y = numeric_df["MedHouseVal"]
+X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=42)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+print(f"MAE:  {mean_absolute_error(y_test, y_pred):.4f}")
+print(f"RMSE: {root_mean_squared_error(y_test, y_pred):.4f}")
+
+# 3.4 Test labels vs predictions
+plt.figure(figsize=(5, 5))
+sns.scatterplot(x=y_test, y=y_pred)
+plt.xlim(0, 5.1)
+plt.ylim(0, 5.1)
+plt.ylabel("Predicted house prices")
 plt.show()
