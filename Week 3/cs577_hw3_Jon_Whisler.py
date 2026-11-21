@@ -3,7 +3,9 @@
 # HW3
 # Jon Whisler
 
+import matplotlib.pyplot as plt
 import pandas as pd
+import seaborn as sns
 
 
 # 1. Pandas practice
@@ -58,3 +60,36 @@ print(df["name"].str.split().str[-1].value_counts().head(5))
 # 1.12 Arrivals on days 1-15 of the month
 print("\n========== 1.12 ==========")
 print(df["arrival_date_day_of_month"].between(1, 15).sum())
+
+
+# 2. Seaborn
+apps = pd.read_csv("seaborn_questions/application_record.csv")
+
+# 2.1 Days employed vs age for people who are employed
+# alpha sets marker opacity, so dense regions show up darker; linewidth is the marker edge width, 0 removes the outline
+employed = apps[apps["DAYS_EMPLOYED"] < 0]
+plt.figure(figsize=(12, 8))
+sns.scatterplot(x=-employed["DAYS_BIRTH"], y=-employed["DAYS_EMPLOYED"], alpha=0.01, linewidth=0)
+plt.show()
+
+# 2.2 Age distribution; DAYS_BIRTH counts backwards from today, so age is the negated value in years
+age = -apps["DAYS_BIRTH"] / 365
+plt.figure(figsize=(8, 4))
+sns.histplot(age, bins=45, color="red", alpha=0.4, edgecolor="black", linewidth=2)
+plt.xlabel("Age in Years")
+plt.show()
+
+# 2.3 Income by family status for the bottom half of earners
+bottom_half = apps[apps["AMT_INCOME_TOTAL"] <= apps["AMT_INCOME_TOTAL"].median()]
+status_order = ["Married", "Civil marriage", "Widow", "Single / not married", "Separated"]
+plt.figure(figsize=(12, 5))
+sns.boxplot(data=bottom_half, x="NAME_FAMILY_STATUS", y="AMT_INCOME_TOTAL", hue="FLAG_OWN_REALTY",
+            order=status_order, hue_order=["N", "Y"])
+plt.title("Income Totals per Family Status for Bottom Half of Earners")
+plt.legend(title="FLAG_OWN_REALTY", bbox_to_anchor=(1.05, 1), loc="upper left")
+plt.show()
+
+# 2.4 Correlation heatmap; FLAG_MOBIL is constant so its correlations are NaN; cmap='viridis' gives this colormap
+plt.figure(figsize=(8, 8))
+sns.heatmap(apps.drop(columns="FLAG_MOBIL").corr(numeric_only=True), cmap="viridis")
+plt.show()
