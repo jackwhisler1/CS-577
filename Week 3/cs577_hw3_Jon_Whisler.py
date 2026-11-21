@@ -42,3 +42,19 @@ print(round(df["adr"].mean(), 2))
 print("\n========== 1.8 ==========")
 nights = df["stays_in_weekend_nights"] + df["stays_in_week_nights"]
 print(round(nights.mean(), 2))
+
+# 1.9 Mean total cost per stay
+print("\n========== 1.9 ==========")
+print(round((df["adr"] * nights).mean(), 2))
+
+# 1.10 Names and emails of guests with exactly 5 special requests
+print("\n========== 1.10 ==========")
+print(df[df["total_of_special_requests"] == 5][["name", "email"]])
+
+# 1.11 Top 5 last names, where a trailing title like MD counts as the last name
+print("\n========== 1.11 ==========")
+print(df["name"].str.split().str[-1].value_counts().head(5))
+
+# 1.12 Arrivals on days 1-15 of the month
+print("\n========== 1.12 ==========")
+print(df["arrival_date_day_of_month"].between(1, 15).sum())
