@@ -47,7 +47,7 @@ X_test = scaler.transform(X_test)
 # 1.5 Benchmark ElasticNet
 # alpha is the overall penalty strength (lambda in class)
 # l1_ratio is the L1 share of the penalty: 1 is pure Lasso, 0 is pure Ridge
-print("\n========== 1.5 ==========")
+print("\n========== 1.5 ==========")    
 enet = ElasticNet(alpha=1.0, l1_ratio=0.5, random_state=42)
 enet.fit(X_train, y_train)
 enet_mse = mean_squared_error(y_test, enet.predict(X_test))
