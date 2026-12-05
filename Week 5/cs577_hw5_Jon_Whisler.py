@@ -60,3 +60,53 @@ report((25, 25, 25, 25), [(0, 20, 10, 10), (25, 5, 15, 15)])
 print("\n========== 3 ==========")
 p = np.array([0.6, 0.4])
 print(f"sum p(1 - p): {np.sum(p * (1 - p)):.4f}, 1 - sum p^2: {1 - np.sum(p ** 2):.4f}")
+
+
+# 4. Recursive functions
+
+# 4a. Input: a position n >= 1 in the sequence
+def fibo(n):
+    # Terminating conditions: the first two numbers are fixed
+    if n == 1:
+        return 0
+    if n == 2:
+        return 1
+    # Recursive step: each call moves 1 or 2 positions closer to n = 2 or n = 1
+    return fibo(n - 1) + fibo(n - 2)
+
+
+def first_n_fibo(n):
+    return [fibo(k) for k in range(1, n + 1)]
+
+
+# 4b. Input: a string s
+def is_palindrome(s):
+    # Terminating conditions: an empty or 1-character string is a palindrome,
+    # and mismatched outer characters mean it is not
+    if len(s) <= 1:
+        return True
+    if s[0] != s[-1]:
+        return False
+    # Recursive step: drop the matching outer characters, the string gets 2 characters shorter
+    return is_palindrome(s[1:-1])
+
+
+print("\n========== 4a ==========")
+print(f"First 7 Fibonacci numbers: {first_n_fibo(7)}")
+print("\n========== 4b ==========")
+for word in ["madam", "racecar", "abba", "python", "a"]:
+    print(f"{word}: {is_palindrome(word)}")
+
+
+# 5. Misclassification loss vs Gini index
+# gamma_j,k is the share of the parent's samples that land in region R_j,k
+print("\n========== 5 ==========")
+split_regions = {
+    1: [(300, 100), (100, 300)],
+    2: [(200, 400), (200, 0)],
+}
+for split, regions in split_regions.items():
+    gammas = ", ".join(f"gamma_{split},{k} = {sum(r) / 800:.2f}" for k, r in enumerate(regions, start=1))
+    print(f"Split {split}: {gammas}")
+    for metric in (misclassification, gini):
+        print(f"{metric.__name__:>18}: change {impurity_change(metric, (400, 400), regions):.4f}")
