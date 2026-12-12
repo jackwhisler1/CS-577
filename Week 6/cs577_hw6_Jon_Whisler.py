@@ -24,6 +24,10 @@ def show_graphviz(tree, feature_names):
     plt.show()
 
 
+pd.set_option("display.max_columns", None)
+pd.set_option("display.width", 120)
+
+
 # 1. Classification trees: Palmer penguins
 
 # Imports and DataFrame
@@ -89,8 +93,8 @@ def fit_and_draw(name, **params):
     model.fit(X_train, y_train)
     print(f"\n{name}")
     print(confusion_matrix(y_test, model.predict(X_test)))
-    plt.figure(figsize=(12, 6))
-    plot_tree(model, filled=True, feature_names=X.columns)
+    plt.figure(figsize=(14, 8))
+    plot_tree(model, filled=True, feature_names=X.columns, fontsize=10)
     plt.title(name)
     plt.show()
 
@@ -155,6 +159,7 @@ print(regions.value_counts().sort_index())
 print(f"Leaf samples: {sorted(pd.Series(reg.apply(X)).value_counts().tolist())}")
 
 # 2.5 Same tree with plot_tree
+plt.figure(figsize=(10, 6))
 plot_tree(reg)
 plt.show()
 
